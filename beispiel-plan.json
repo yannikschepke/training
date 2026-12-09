@@ -1,0 +1,70 @@
+{
+  "format": "kunden-app-plan",
+  "name": "Beispielplan Ganzkörper",
+  "version": 1,
+  "stand": "2026-12-09",
+  "coach": "Yannik",
+  "hinweis": "Beispielplan zum Ausprobieren. Zweimal pro Woche, A und B im Wechsel.",
+  "ausstattung": [
+    { "id": "langhantel", "name": "Langhantel und Rack" },
+    { "id": "kurzhanteln", "name": "Kurzhanteln" },
+    { "id": "bank", "name": "Hantelbank" },
+    { "id": "kabelzug", "name": "Kabelzug" },
+    { "id": "beinpresse", "name": "Beinpresse" },
+    { "id": "latzug", "name": "Latzug-Maschine" },
+    { "id": "beinbeuger", "name": "Beinbeuger-Maschine" },
+    { "id": "klimmzug", "name": "Klimmzugstange" }
+  ],
+  "orte": [
+    { "id": "studio", "name": "Mein Studio", "standard": true, "ausstattung": ["langhantel", "kurzhanteln", "bank", "kabelzug", "beinpresse", "latzug", "beinbeuger", "klimmzug"] },
+    { "id": "hotel", "name": "Hotel-Gym", "ausstattung": ["kurzhanteln", "bank"], "khMax": 20 },
+    { "id": "zimmer", "name": "Hotelzimmer", "ausstattung": [] }
+  ],
+  "uebungen": {
+    "kniebeuge": { "name": "Kniebeuge (Langhantel)", "bedarf": ["langhantel"], "typ": "frei", "schritt": 2.5, "pause": 150, "ersatz": ["beinpresse", "goblet", "split_squat"], "hinweis": "Tief und kontrolliert, Knie zeigen über die Zehen." },
+    "beinpresse": { "name": "Beinpresse", "bedarf": ["beinpresse"], "typ": "maschine", "schritt": 5, "pause": 120, "ersatz": ["goblet", "split_squat"], "hinweis": "" },
+    "goblet": { "name": "Goblet Squat (Kurzhantel)", "bedarf": ["kurzhanteln"], "typ": "frei", "schritt": 2, "pause": 90, "ersatz": ["split_squat"], "hinweis": "Hantel vor der Brust halten." },
+    "split_squat": { "name": "Bulgarian Split Squat", "bedarf": [], "typ": "koerper", "schritt": 2, "pause": 90, "ersatz": [], "hinweis": "Hinterer Fuß auf Bett oder Stuhl. Mit Kurzhanteln schwerer.", "einheit": "kg" },
+    "bankdruecken": { "name": "Bankdrücken (Kurzhanteln)", "bedarf": ["kurzhanteln", "bank"], "typ": "frei", "schritt": 2, "pause": 120, "ersatz": ["liegestuetze"], "hinweis": "Schulterblätter zusammen, Füße fest am Boden." },
+    "liegestuetze": { "name": "Liegestütze", "bedarf": [], "typ": "koerper", "schritt": 0, "pause": 90, "ersatz": [], "hinweis": "Zu leicht? Füße erhöht. Zu schwer? Hände erhöht." },
+    "latziehen": { "name": "Latziehen", "bedarf": ["latzug"], "typ": "maschine", "schritt": 5, "pause": 120, "ersatz": ["klimmzuege", "kh_rudern"], "hinweis": "Stange zur oberen Brust ziehen." },
+    "klimmzuege": { "name": "Klimmzüge", "bedarf": ["klimmzug"], "typ": "koerper", "schritt": 0, "pause": 120, "ersatz": ["kh_rudern"], "hinweis": "" },
+    "kh_rudern": { "name": "Rudern einarmig (Kurzhantel)", "bedarf": ["kurzhanteln"], "typ": "frei", "schritt": 2, "pause": 90, "ersatz": ["handtuch_rudern"], "hinweis": "Je Seite gleich viele Wiederholungen." },
+    "handtuch_rudern": { "name": "Rudern am Tisch oder mit Handtuch", "bedarf": [], "typ": "koerper", "schritt": 0, "pause": 60, "ersatz": [], "hinweis": "Unter einen stabilen Tisch legen oder Handtuch um einen Türgriff." },
+    "rdl": { "name": "Rumänisches Kreuzheben (Kurzhanteln)", "bedarf": ["kurzhanteln"], "typ": "frei", "schritt": 2, "pause": 120, "ersatz": ["hip_thrust_boden"], "hinweis": "Rücken gerade, Hüfte nach hinten schieben." },
+    "beinbeuger": { "name": "Beinbeuger (Maschine)", "bedarf": ["beinbeuger"], "typ": "maschine", "schritt": 5, "pause": 90, "ersatz": ["rdl", "hip_thrust_boden"], "hinweis": "" },
+    "hip_thrust_boden": { "name": "Hüftheben am Boden", "bedarf": [], "typ": "koerper", "schritt": 0, "pause": 60, "ersatz": [], "hinweis": "Oben 2 Sekunden halten." },
+    "schulterdruecken": { "name": "Schulterdrücken (Kurzhanteln)", "bedarf": ["kurzhanteln"], "typ": "frei", "schritt": 2, "pause": 90, "ersatz": ["pike_pushup"], "hinweis": "" },
+    "pike_pushup": { "name": "Pike-Liegestütze", "bedarf": [], "typ": "koerper", "schritt": 0, "pause": 60, "ersatz": [], "hinweis": "Hüfte hoch, Kopf zwischen die Hände." },
+    "seitheben": { "name": "Seitheben (Kurzhanteln)", "bedarf": ["kurzhanteln"], "typ": "frei", "schritt": 1, "pause": 60, "ersatz": [], "hinweis": "" },
+    "plank": { "name": "Unterarmstütz", "bedarf": [], "typ": "koerper", "schritt": 0, "pause": 60, "ersatz": [], "hinweis": "", "zaehlt": "s" }
+  },
+  "einheiten": [
+    {
+      "id": "A",
+      "name": "Ganzkörper A",
+      "liste": [
+        { "ex": "kniebeuge", "saetze": 3, "von": 6, "bis": 10 },
+        { "ex": "bankdruecken", "saetze": 3, "von": 8, "bis": 12 },
+        { "ex": "latziehen", "saetze": 3, "von": 8, "bis": 12 },
+        { "ex": "seitheben", "saetze": 2, "von": 12, "bis": 15 },
+        { "ex": "plank", "saetze": 2, "von": 30, "bis": 60 }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Ganzkörper B",
+      "liste": [
+        { "ex": "rdl", "saetze": 3, "von": 8, "bis": 12 },
+        { "ex": "split_squat", "saetze": 2, "von": 8, "bis": 12, "hinweis": "Wiederholungen je Bein" },
+        { "ex": "kh_rudern", "saetze": 3, "von": 8, "bis": 12 },
+        { "ex": "schulterdruecken", "saetze": 3, "von": 8, "bis": 12 },
+        { "ex": "beinbeuger", "saetze": 2, "von": 10, "bis": 15 }
+      ]
+    }
+  ],
+  "startgewichte": {},
+  "regeln": {
+    "steigern": "Schaffst du in allen Sätzen die obere Zahl, kommt beim nächsten Mal das nächste Gewicht."
+  }
+}
