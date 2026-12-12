@@ -267,13 +267,16 @@ function render(){if(!P()&&view!=='mehr'){vWelcome();wake(false);return}({start:
 const fileBtn=(label,cls)=>`<label class="btn file ${cls||''}">${esc(label)}<input type="file" accept=".json,.txt,application/json,text/plain" data-file="1"></label>`;
 function vWelcome(){head('Training');
  app.innerHTML=`<section class="hero"><h2 class="ntitle" style="margin-top:0">Willkommen</h2><p>Hier trainierst du nach deinem Plan: Sätze abhaken, Gewichte stehen fürs nächste Mal schon drin, Übungen tauschen, wenn du woanders trainierst.</p></section>
- <p>Du hast deinen Plan als Datei oder als Text bekommen? Dann hier einlesen:</p>
+ ${isIOS&&!standalone()?`<div class="card note"><p><b>1. Leg die App auf deinen Home-Bildschirm.</b> Tippe unten in Safari auf Teilen und dann auf „Zum Home-Bildschirm“.</p><p><b>2. Öffne sie über das neue Symbol</b> und lies dort deinen Plan ein.</p><p class="small">Wichtig: Was du hier in Safari einliest, ist in der App auf dem Home-Bildschirm nicht da. Das iPhone trennt beides.</p></div>
+ <div class="lock">${LOCK}<span>Deine Einträge bleiben nur auf diesem Handy. Niemand sieht sie, auch dein Coach nicht, bis du sie ihm selbst schickst.</span></div>
+ <details><summary class="small mut">Trotzdem erst hier in Safari ausprobieren</summary><div class="endbar">${fileBtn('Plan-Datei öffnen','')}<button class="btn" data-act="pastesheet">Plan-Text einfügen</button><button class="btn ghost" data-act="demo">Mit Beispielplan ausprobieren</button></div></details>`
+ :`<p>Du hast deinen Plan als Datei oder als Text bekommen? Dann hier einlesen:</p>
  <div class="endbar">${fileBtn('Plan-Datei öffnen','pri')}<button class="btn" data-act="pastesheet">Plan-Text einfügen</button><button class="btn ghost" data-act="demo">Mit Beispielplan ausprobieren</button></div>
  <div class="lock">${LOCK}<span>Deine Einträge bleiben nur auf diesem Handy. Niemand sieht sie, auch dein Coach nicht, bis du sie ihm selbst schickst.</span></div>
- ${installCard()}`}
+ ${installCard()}`}`}
 
 function installCard(){if(standalone()||S.hinweisZu)return'';const how=isIOS?'Tippe unten in Safari auf Teilen und dann auf „Zum Home-Bildschirm“.':'Öffne das Menü des Browsers und wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.';
- return`<div class="card note"><p><b>Leg die App auf deinen Home-Bildschirm.</b> ${esc(how)} Dann startet sie wie eine App und deine Daten bleiben sicher gespeichert. Öffne sie danach immer über das Symbol.</p><button class="lnk" data-act="hidehint">Verstanden</button></div>`}
+ return`<div class="card note"><p><b>Leg die App auf deinen Home-Bildschirm.</b> ${esc(how)} Dann startet sie wie eine App und deine Daten bleiben sicher gespeichert. Öffne sie danach immer über das Symbol.${isIOS?' Wichtig: Die App auf dem Home-Bildschirm hat ihren eigenen Speicher. Lies deinen Plan dort noch einmal ein.':''}</p><button class="lnk" data-act="hidehint">Verstanden</button></div>`}
 
 function vStart(){const ts=today();head('Training',dl(ts),false,GEARB);const r=S.cur&&S.cur.status==='laeuft'&&started(S.cur)?S.cur:null;const es=einheiten();const oid=ortKey();const nx=nextId(oid);const ne=einheit(nx);const ring=es.filter(e=>reihe(e)===reihe(ne)&&!!(e.orte||[]).length===!!(ne?.orte||[]).length);const la=doneS()[0];
  let top;
